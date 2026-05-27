@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learnix Academy - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    /* Premium Card Styling */
+    .course-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-img-wrapper {
+      height: 200px;
+      overflow: hidden;
+      background: #eef2ff;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .badge-custom {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    .tech-badge {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tech-badge:hover {
+      background: #0d6efd;
+      color: white;
+    }
+
+    /* Carousel Improvements */
+    .carousel-item {
+      position: relative;
+    }
+
+    .carousel-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .carousel-caption {
+      z-index: 2;
+      bottom: 25%;
+      text-align: left;
+      left: 8%;
+      right: auto;
+      transform: translateY(0);
+    }
+
+    .carousel-caption h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .carousel-caption p {
+      font-size: 1rem;
+      max-width: 500px;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .carousel-item img {
+      height: 550px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 400px;
+      }
+      .carousel-caption h1 {
+        font-size: 1.5rem;
+      }
+      .carousel-caption {
+        bottom: 15%;
+      }
+    }
+
+    /* Section Header */
+    .section-header {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .section-header .accent-line {
+      width: 60px;
+      height: 4px;
+      background: #0d6efd;
+      border-radius: 4px;
+      margin-top: 0.75rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(0px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .btn-enroll {
+      background: #0d6efd;
+      border: none;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 40px;
+      transition: all 0.2s;
+    }
+
+    .btn-enroll:hover {
+      background: #0b5ed7;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index.html">
+        <i class="bi bi-mortarboard-fill me-2"></i>Learnix
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="students.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Carousel -->
+  <header>
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200" class="d-block w-100" alt="Coding">
+          <div class="carousel-caption">
+            <h1>Build Coding Logic<br>From Scratch</h1>
+            <p>Master algorithms, data structures, and problem-solving techniques used by top engineers.</p>
+            <a href="contact.html" class="btn btn-light btn-lg fw-bold px-4">Start Learning →</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200" class="d-block w-100" alt="Web Dev">
+          <div class="carousel-caption">
+            <h1>Design Modern<br>User Interfaces</h1>
+            <p>Create responsive, accessible web applications with cutting-edge frontend tools.</p>
+            <a href="contact.html" class="btn btn-light btn-lg fw-bold px-4">Explore Courses →</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=1200" class="d-block w-100" alt="Cloud">
+          <div class="carousel-caption">
+            <h1>Automate Cloud<br>Deployments</h1>
+            <p>Learn DevOps, CI/CD pipelines, and infrastructure as code for modern teams.</p>
+            <a href="contact.html" class="btn btn-light btn-lg fw-bold px-4">Get Started →</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Course Section -->
+  <main class="container py-5">
+    <div class="section-header">
+      <h2>Featured Programs</h2>
+      <div class="accent-line"></div>
+      <p class="text-muted mt-2">Kickstart your career with industry-aligned courses</p>
+    </div>
+
+    <div class="row g-4" id="coursesContainer"></div>
+  </main>
+
+  <!-- Footer (No Contact Info) -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-0 small">© 2026 Learnix Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const courses = [
+      {
+  title: "Introduction to Python Programming",
+  category: "Beginner",
+  badge: "Python",
+  image: "data:image/jpeg;base64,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",
+  description: "Master Python fundamentals.",
+  techs: ["Python", "Loops & Conditionals", "Functions", "File Handling", "Debugging"]
+},
+
+      {
+  title: "UI/UX Design in Figma",
+  category: "Beginner",
+  badge: "Design",
+  image: "https://www.freecodecamp.org/news/content/images/size/w2000/2021/06/figma-crash-course-freecodecamp.jpg",
+  description: "Master UI/UX design principles, wireframing, prototyping, and design systems with Figma.",
+  techs: ["Figma", "Wireframing", "Prototyping", "Design Systems"]
+},
+
+{
+  title: "Data Analyst Foundation",
+  category: "Beginner",
+  badge: "Analytics",
+  image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600",
+  description: "Learn data cleaning, analysis, visualization, and reporting using Excel, SQL, and basic statistics.",
+  techs: ["Excel", "SQL", "Data Cleaning", "Charts & Graphs", "NumPy", "Pandas"]
+},
+      {
+        title: "Frontend Development",
+        category: "Intermediate",
+        badge: "Web",
+        image: "https://resources.reed.co.uk/courses/coursemedia/342090/c3fa961c-1272-48a7-a21a-0d1bd7def86c_cover.webp",
+        description: "Build responsive websites with HTML, CSS, and Javascript.",
+        techs: ["HTML5", "CSS3","Bootstrap", "Javascript", "Github"]
+      },
+      {
+  title: "MS Office Suite",
+  category: "Beginner",
+  badge: "Productivity",
+  image: "https://orpingtontech.com.pk/wp-content/uploads/2024/06/microsoft-office-training-courses-1024x535.jpg",
+  description: "Learn Word, Excel, PowerPoint, and Outlook for everyday professional tasks.",
+  techs: ["Word", "Excel", "PowerPoint", "Outlook"]
+}
+    ];
+
+    const container = document.getElementById('coursesContainer');
+    
+    courses.forEach(course => {
+      const techBadges = course.techs.map(tech => 
+        `<span class="tech-badge me-1 mb-1">${tech}</span>`
+      ).join('');
+      
+      container.innerHTML += `
+        <div class="col-md-6 col-lg-4">
+          <div class="course-card">
+            <div class="card-img-wrapper">
+              <img src="${course.image}" alt="${course.title}">
+            </div>
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-custom bg-primary bg-opacity-10 text-primary">${course.badge}</span>
+                <span class="text-muted small">${course.category}</span>
+              </div>
+              <h5 class="fw-bold mb-2">${course.title}</h5>
+              <p class="text-muted small mb-3">${course.description}</p>
+              <div class="mb-3">
+                ${techBadges}
+              </div>
+              <a href="contact.html" class="btn btn-primary w-100 btn-enroll">Enroll Now →</a>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

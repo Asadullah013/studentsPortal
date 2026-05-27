@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Learnix Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body {
+      background: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 4rem 0;
+      margin-bottom: 3rem;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      height: 100%;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #eef2ff;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-icon {
+      width: 56px;
+      height: 56px;
+      background: #eef2ff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .info-icon i {
+      font-size: 28px;
+      color: #0d6efd;
+    }
+
+    .method-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      height: 100%;
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+
+    .method-card:hover {
+      border-color: #0d6efd;
+      background: #ffffff;
+    }
+
+    .tech-pill {
+      background: #f1f5f9;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e293b;
+      transition: all 0.2s;
+    }
+
+    .tech-pill:hover {
+      background: #0d6efd;
+      color: white;
+    }
+
+    .footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+    }
+
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index.html">
+        <i class="bi bi-mortarboard-fill me-2"></i>Learnix
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="students.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container text-center text-white">
+      <h1 class="display-5 fw-bold mb-3">About Learnix Academy</h1>
+      <p class="lead mb-0 opacity-75">Building the next generation of software engineers through hands-on, project-driven education.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Two Column Info -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="info-icon">
+            <i class="bi bi-bullseye"></i>
+          </div>
+          <h4 class="fw-bold mb-3">Our Mission</h4>
+          <p class="text-muted mb-0">To demystify complex software paradigms and make high-quality tech education accessible to everyone, regardless of background.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="info-icon">
+            <i class="bi bi-stars"></i>
+          </div>
+          <h4 class="fw-bold mb-3">StudySmart Integration</h4>
+          <p class="text-muted mb-0">Our platform includes a built-in student toolkit with scientific calculator, unit converter, and file management system.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Methodology Section -->
+    <div class="mb-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Our Teaching Methodology</h2>
+        <div class="accent-line mx-auto" style="width: 60px; height: 3px; background: #0d6efd; margin-top: 0.5rem;"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="method-card">
+            <div class="mb-3">
+              <span class="badge bg-primary bg-opacity-10 text-primary p-2 px-3 rounded-pill">01</span>
+            </div>
+            <h5 class="fw-bold mb-2">Algorithmic Logic Building</h5>
+            <p class="text-muted small mb-0">Focus on core programming concepts before jumping to frameworks.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="method-card">
+            <div class="mb-3">
+              <span class="badge bg-primary bg-opacity-10 text-primary p-2 px-3 rounded-pill">02</span>
+            </div>
+            <h5 class="fw-bold mb-2">Code Standards & Quality</h5>
+            <p class="text-muted small mb-0">Emphasis on clean, maintainable, and well-documented code.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="method-card">
+            <div class="mb-3">
+              <span class="badge bg-primary bg-opacity-10 text-primary p-2 px-3 rounded-pill">03</span>
+            </div>
+            <h5 class="fw-bold mb-2">Hands-on Projects</h5>
+            <p class="text-muted small mb-0">Real-world portfolio projects that demonstrate your skills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm">
+      <h4 class="fw-bold mb-3">Technology Stack</h4>
+      <p class="text-muted mb-4">Tools and technologies we use in our curriculum</p>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="tech-pill">Python 3</span>
+        <span class="tech-pill">JavaScript/TypeScript</span>
+        <span class="tech-pill">React & Next.js</span>
+        <span class="tech-pill">Node.js</span>
+        <span class="tech-pill">Docker</span>
+        <span class="tech-pill">Git & GitHub</span>
+        <span class="tech-pill">PostgreSQL</span>
+        <span class="tech-pill">MongoDB</span>
+        <span class="tech-pill">AWS Cloud</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-0 small">© 2026 Learnix Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

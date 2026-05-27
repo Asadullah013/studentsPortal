@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learnix Academy - Career Roadmaps & Code Hub | Quotes Carousel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <style>
+    /* ========== ENHANCED LAYOUT ONLY ========== */
+    /* All original content preserved, only design/layout improved */
+    
+    body {
+      background: #f8fafc;
+    }
+
+    .main-roadmap-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .main-roadmap-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+    }
+
+    .path-select {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 12px;
+      font-weight: 500;
+      padding: 0.7rem 1rem;
+    }
+
+    .path-select:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    }
+
+    /* Vertical Roadmap Tree */
+    .vertical-tree {
+      position: relative;
+      padding-left: 10px;
+      margin-top: 1rem;
+    }
+
+    .vertical-tree::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: 25px;
+      width: 2px;
+      background-color: #e2e8f0;
+    }
+
+    .tree-root-display {
+      background: rgba(13, 110, 253, 0.08);
+      border: 2px solid #0d6efd;
+      color: #0d6efd;
+      border-radius: 16px;
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .branch-container {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding-left: 25px;
+    }
+
+    .branch-container::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 18px;
+      width: 30px;
+      height: 2px;
+      background-color: #e2e8f0;
+    }
+
+    .branch-header {
+      background: rgba(102, 16, 242, 0.08);
+      border: 1px solid #6610f2;
+      color: #6610f2;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .sub-category-wrapper {
+      position: relative;
+      padding-left: 15px;
+      border-left: 2px dashed #cbd5e1;
+      margin-left: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .sub-title {
+      color: #475569;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .leaf-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .leaf-node {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-family: monospace;
+      transition: all 0.2s;
+    }
+
+    .leaf-node:hover {
+      border-color: #0d6efd;
+      background-color: rgba(13, 110, 253, 0.05);
+      cursor: pointer;
+    }
+
+    /* Resource Scroll Container */
+    .resource-scroll-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 580px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .resource-scroll-container::-webkit-scrollbar {
+      width: 4px;
+    }
+    .resource-scroll-container::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .resource-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1rem;
+      transition: all 0.2s;
+    }
+
+    .resource-item:hover {
+      border-color: #0d6efd;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .resource-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .resource-desc {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .tool-icon-badge {
+      font-size: 1.15rem;
+      padding: 4px 8px;
+      background: #f8fafc;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* Quote Carousel */
+    .quote-carousel-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .carousel-quote-content {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .quote-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+
+    .quote-author {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed #334155;
+      display: inline-block;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: #0d6efd;
+      border-radius: 50%;
+      padding: 1rem;
+      background-size: 50%;
+      opacity: 0.85;
+    }
+
+    .carousel-indicators button {
+      background-color: #cbd5e1;
+      height: 4px;
+      width: 28px;
+      border-radius: 4px;
+    }
+
+    .carousel-indicators .active {
+      background-color: #0d6efd;
+    }
+
+    /* Enhanced Header */
+    .page-header {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 2.5rem 0;
+      margin-bottom: 2rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    /* Buttons */
+    .btn-outline-custom {
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-custom:hover {
+      transform: translateY(-1px);
+    }
+
+    .badge-custom {
+      border-radius: 30px;
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg bg-primary navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index.html">
+        <i class="bi bi-mortarboard-fill me-2"></i>Learnix
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="blogs.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link" href="students.html">Progress</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="display-6 fw-bold text-dark mb-2">Student Engineering Hub</h1>
+      <p class="text-muted mb-0 fs-5">Generate curriculum path trees, monitor language market shares, explore essential industry tools & get inspired daily.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mb-5">
+    <div class="row g-4">
+      
+      <!-- CARD 1: ROADMAP TREE -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="main-roadmap-card p-4">
+          <div class="mb-4">
+            <label class="form-label small text-uppercase text-muted fw-bold mb-2">Target Specialization</label>
+            <select class="form-select path-select" id="trackSelector" onchange="compileVerticalTree()">
+              <option value="fullstack">1. Full Stack Web Developer</option>
+              <option value="mobile">2. Mobile App Developer</option>
+              <option value="ai">3. AI Engineer (GenAI & Agents)</option>
+              <option value="ml">4. Machine Learning Engineer</option>
+              <option value="cyber">5. Cybersecurity Specialist</option>
+              <option value="cloud">6. Cloud Engineer</option>
+              <option value="devops">7. DevOps Engineer</option>
+              <option value="data">8. Data Scientist</option>
+              <option value="ui_front">9. UI/UX Designer + Frontend</option>
+              <option value="game">10. Game Developer</option>
+            </select>
+          </div>
+          <div id="treeContainer"></div>
+        </div>
+      </div>
+
+      <!-- CARD 2: MARKET METRICS -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="main-roadmap-card p-4">
+          <h5 class="fw-bold text-dark mb-1">Market Metrics</h5>
+          <p class="text-muted small mb-3">Live global distribution share of primary programming environments across production layers.</p>
+          <div class="resource-scroll-container">
+            <div class="resource-item text-center">
+              <div class="chart-box my-2">
+                <canvas id="languageShareChart"></canvas>
+              </div>
+            </div>
+            <div class="resource-item">
+              <span class="resource-title d-block mb-1 text-primary"><i class="bi bi-info-circle-fill me-1"></i> Core Takeaways</span>
+              <p class="resource-desc mb-0"><strong>JavaScript</strong> rules the browser and fullstack ranks, while <strong>Python</strong> dominates machine learning, corporate automation pipelines, and GenAI integrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: TOP 10 TOOLS (FULLY PRESERVED) -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="main-roadmap-card p-4">
+          <h5 class="fw-bold text-dark mb-1">Top 10 Tools You Should Be Familiar With</h5>
+          <p class="text-muted small mb-3">Interactive technical insights on the stack elements driving production software teams globally.</p>
+          <div class="resource-scroll-container">
+            <div class="resource-item border-start border-primary border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-primary">1. Git Baseline</span>
+                <span class="tool-icon-badge text-danger"><i class="bi bi-git"></i></span>
+              </div>
+              <p class="resource-desc">The underlying local ledger engine that tracks logic alterations, saves timeline snapshots, and prevents file destruction across codebases.</p>
+            </div>
+            <div class="resource-item border-start border-dark border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-dark">2. GitHub Platform</span>
+                <span class="tool-icon-badge text-dark"><i class="bi bi-github"></i></span>
+              </div>
+              <p class="resource-desc">Cloud-hosted canvas hosting remote branches, managing structured team Pull Requests, and executing distributed workflows safely.</p>
+            </div>
+            <div class="resource-item border-start border-info border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-info">3. Docker Engines</span>
+                <span class="tool-icon-badge text-primary"><i class="bi bi-box-seam-fill"></i></span>
+              </div>
+              <p class="resource-desc">Encapsulates app code, environmental runtimes, and local libraries cleanly into lightweight containers that run identically anywhere.</p>
+            </div>
+            <div class="resource-item border-start border-primary border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-primary">4. Kubernetes (K8s)</span>
+                <span class="tool-icon-badge text-info"><i class="bi bi-diagram-3-fill"></i></span>
+              </div>
+              <p class="resource-desc">Automates deployment adjustments, monitors system health metrics, and scales thousands of live runtime containers seamlessly.</p>
+            </div>
+            <div class="resource-item border-start border-secondary border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-secondary">5. Postman Client</span>
+                <span class="tool-icon-badge text-warning"><i class="bi bi-send-fill"></i></span>
+              </div>
+              <p class="resource-desc">A highly interactive testing environment built to inspect custom API payloads, mock routing behaviors, and review network responses.</p>
+            </div>
+            <div class="resource-item border-start border-warning border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-warning">6. Linux Shell & Bash</span>
+                <span class="tool-icon-badge text-dark"><i class="bi bi-terminal-fill"></i></span>
+              </div>
+              <p class="resource-desc">The foundational CLI environment necessary for manipulating raw operating systems, managing permissions, and running automated cron jobs.</p>
+            </div>
+            <div class="resource-item border-start border-danger border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-danger">7. VS Code Studio</span>
+                <span class="tool-icon-badge text-primary"><i class="bi bi-code-square"></i></span>
+              </div>
+              <p class="resource-desc">A highly customizable code editor packing integrated terminal lines, robust debugging support, and smart extension ecosystems.</p>
+            </div>
+            <div class="resource-item border-start border-success border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-success">8. NPM / Yarn Engines</span>
+                <span class="tool-icon-badge text-danger"><i class="bi bi-archive-fill"></i></span>
+              </div>
+              <p class="resource-desc">Package control systems mapping open-source nodes, tracking project dependencies, and installing trusted third-party software blocks safely.</p>
+            </div>
+            <div class="resource-item border-start border-info border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-info">9. Nginx Proxies</span>
+                <span class="tool-icon-badge text-success"><i class="bi bi-cpu-fill"></i></span>
+              </div>
+              <p class="resource-desc">A powerful reverse proxy and load balancer configured to direct incoming web traffic and deliver static files at ultra-high speeds.</p>
+            </div>
+            <div class="resource-item border-start border-success border-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="resource-title fw-bold text-success">10. Jira Software</span>
+                <span class="tool-icon-badge text-primary"><i class="bi bi-kanban-fill"></i></span>
+              </div>
+              <p class="resource-desc">The global enterprise tracker used by engineering teams to manage sprint lifecycles, assign active bugs, and measure project velocities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4: ONLINE CODE PLAYGROUNDS (FULLY PRESERVED) -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="main-roadmap-card p-4">
+          <h5 class="fw-bold text-dark mb-1">Online Code Playgrounds</h5>
+          <p class="text-muted small mb-3">Compile and execute programs straight from the web browser without installing local SDKs.</p>
+          <div class="resource-scroll-container">
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">Programiz Compiler</span>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size:0.68rem;">Fast Load</span>
+              </div>
+              <p class="resource-desc">A stripped-back, high-speed interpreter tool designed specifically for checking quick primitive loops and syntax formats.</p>
+              <a href="https://www.programiz.com/programming/compiler" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Launch Compiler ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">CodePen Editor</span>
+                <span class="badge bg-info bg-opacity-10 text-dark rounded-pill" style="font-size:0.68rem;">UI/Frontend</span>
+              </div>
+              <p class="resource-desc">Isolated live frontend environment. Instantly parses HTML semantics, custom CSS declarations, and client side scripts.</p>
+              <a href="https://codepen.io" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Launch Compiler ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">LeetCode Code Playground</span>
+                <span class="badge bg-warning bg-opacity-10 text-dark rounded-pill" style="font-size:0.68rem;">Algorithms</span>
+              </div>
+              <p class="resource-desc">Excellent testing interface configured specifically to check runtime parameters and evaluate core logic arrays.</p>
+              <a href="https://leetcode.com/playground" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Launch Compiler ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">Replit Sandbox</span>
+                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill" style="font-size:0.68rem;">Multi-Lang</span>
+              </div>
+              <p class="resource-desc">Full interactive online workspace supporting Python, C++, Java, Node.js, and multi-file cloud environments.</p>
+              <a href="https://replit.com" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Launch Compiler ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5: FREE CERTIFICATIONS (FULLY PRESERVED) -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="main-roadmap-card p-4">
+          <h5 class="fw-bold text-dark mb-1">Free Certifications</h5>
+          <p class="text-muted small mb-3">Industry recognized portals providing validation and credentials without fees.</p>
+          <div class="resource-scroll-container">
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">freeCodeCamp</span>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size:0.68rem;">100% Free</span>
+              </div>
+              <p class="resource-desc">Highly structured web development, data science, and security curriculum verified projects tracks.</p>
+              <a href="https://www.freecodecamp.org" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Visit Platform ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">Simplilearn (SkillUp)</span>
+                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill" style="font-size:0.68rem;">Upskill Tier</span>
+              </div>
+              <p class="resource-desc">Offers completely free entry-level access to foundational certification paths in IT, Cloud, Data, and Software Engineering.</p>
+              <a href="https://www.simplilearn.com/skillup-free-courses-program" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Visit Platform ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">Sololearn</span>
+                <span class="badge bg-warning bg-opacity-10 text-dark rounded-pill" style="font-size:0.68rem;">Mobile Coding</span>
+              </div>
+              <p class="resource-desc">Bite-sized micro-learning tracks covering specific language grammars like JavaScript, Python, and C++ with automated course certificates.</p>
+              <a href="https://www.sololearn.com" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Visit Platform ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">ITShark</span>
+                <span class="badge bg-dark bg-opacity-10 text-dark rounded-pill" style="font-size:0.68rem;">Bootcamp Base</span>
+              </div>
+              <p class="resource-desc">Practical, project-centric development pathways configured to simulate professional software engineering workflow setups.</p>
+              <a href="https://itshark.io" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Visit Platform ↗</a>
+            </div>
+            <div class="resource-item">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="resource-title">Cisco Networking Academy</span>
+                <span class="badge bg-secondary bg-opacity-10 text-dark rounded-pill" style="font-size:0.68rem;">Enterprise</span>
+              </div>
+              <p class="resource-desc">Official introductory pathways covering fundamental networking topologies, cyber security defensive tactics, and Linux OS parameters.</p>
+              <a href="https://www.netacad.com" target="_blank" class="btn btn-outline-primary btn-sm w-100 py-2 fw-bold rounded-4">Visit Platform ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6: QUOTE CAROUSEL (12 QUOTES FULLY PRESERVED) -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="quote-carousel-card">
+          <div class="p-3 pb-1 bg-dark bg-opacity-10 border-bottom border-secondary">
+            <h5 class="fw-bold text-white mb-0"><i class="bi bi-chat-quote-fill me-2"></i>Wisdom Across Ages</h5>
+          </div>
+          <div id="quoteCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="2"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="3"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="4"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="5"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="6"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="7"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="8"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="9"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="10"></button>
+              <button type="button" data-bs-target="#quoteCarousel" data-bs-slide-to="11"></button>
+            </div>
+            <div class="carousel-inner p-4" style="min-height: 280px;">
+              <div class="carousel-item active"><div class="carousel-quote-content text-center"><div class="quote-text">“The faintest ink is better than the strongest memory.”</div><div class="quote-author">— Chinese Proverb</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“The only way to do great work is to love what you do.”</div><div class="quote-author">— Steve Jobs</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“It does not matter how slowly you go as long as you do not stop.”</div><div class="quote-author">— Confucius</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“Code is like humor. When you have to explain it, it’s bad.”</div><div class="quote-author">— Cory House</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“First, solve the problem. Then, write the code.”</div><div class="quote-author">— John Johnson</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“The future belongs to those who believe in the beauty of their dreams.”</div><div class="quote-author">— Eleanor Roosevelt</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“Simplicity is the soul of efficiency.”</div><div class="quote-author">— Austin Freeman</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”</div><div class="quote-author">— Martin Fowler</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“Talk is cheap. Show me the code.”</div><div class="quote-author">— Linus Torvalds</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“The function of good software is to make the complex appear to be simple.”</div><div class="quote-author">— Grady Booch</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.”</div><div class="quote-author">— Antoine de Saint-Exupéry</div></div></div>
+              <div class="carousel-item"><div class="carousel-quote-content text-center"><div class="quote-text">“The most damaging phrase in the language is: ‘It’s always been done this way.’”</div><div class="quote-author">— Grace Hopper</div></div></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#quoteCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#quoteCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer (No Contact Info) -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-0 small">© 2026 Learnix Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // Language Pie Chart
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('languageShareChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['JavaScript', 'Python', 'Java', 'TypeScript', 'C++', 'Others'],
+          datasets: [{
+            data: [31, 26, 15, 12, 9, 7],
+            backgroundColor: ['#f1c40f', '#3498db', '#e67e22', '#2980b9', '#9b59b6', '#95a5a6'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 10 } } }
+        }
+      });
+    });
+
+    // Roadmap Data (FULLY PRESERVED)
+    const structuralData = {
+      fullstack: { root: "Full Stack Web Developer", branches: [{ name: "Frontend Architecture", sub: [{ name: "Core Skills", leaf: ["HTML5 / CSS3", "JavaScript (ES6+)", "TypeScript", "React / Next.js", "TailwindCSS"] }] }, { name: "Backend Infrastructure", sub: [{ name: "Core Skills", leaf: ["Node.js / Express", "Python (FastAPI)", "PostgreSQL", "MongoDB", "REST / GraphQL APIs"] }] }] },
+      mobile: { root: "Mobile App Developer", branches: [{ name: "Native Foundations", sub: [{ name: "Core Skills", leaf: ["Swift & SwiftUI (iOS)", "Kotlin & Compose (Android)", "Platform Lifecycles"] }] }, { name: "Cross-Platform Frameworks", sub: [{ name: "Core Skills", leaf: ["Flutter & Dart", "React Native", "SQLite / Local Databases"] }] }] },
+      ai: { root: "AI Engineer (GenAI & Agents)", branches: [{ name: "Cognitive Integration", sub: [{ name: "Core Skills", leaf: ["Python Core", "LLM APIs (OpenAI, Gemini)", "Prompt Engineering Patterns"] }] }, { name: "Agent Architectures", sub: [{ name: "Core Skills", leaf: ["LangChain / LlamaIndex", "AI Agentic Workflows", "Vector DBs (Pinecone, Chroma)"] }] }] },
+      ml: { root: "Machine Learning Engineer", branches: [{ name: "Mathematical Foundations", sub: [{ name: "Core Skills", leaf: ["Linear Algebra & Calculus", "Probability & Statistics", "Python (NumPy, Pandas)"] }] }, { name: "Model Engineering", sub: [{ name: "Core Skills", leaf: ["Scikit-Learn (Classic ML)", "PyTorch / TensorFlow", "Deep Learning Architectures"] }] }] },
+      cyber: { root: "Cybersecurity Specialist", branches: [{ name: "Defensive Operations", sub: [{ name: "Core Skills", leaf: ["Linux SysAdmin & Bash", "Computer Networks (TCP/IP)", "Network Security & Firewalls"] }] }, { name: "Offensive Security", sub: [{ name: "Core Skills", leaf: ["Ethical Hacking Foundations", "Penetration Testing (Metasploit)", "OWASP Top 10 Exploits"] }] }] },
+      cloud: { root: "Cloud Engineer", branches: [{ name: "Platform Computing", sub: [{ name: "Core Skills", leaf: ["AWS (or Azure/GCP)", "Virtual Private Clouds (VPC)", "Identity & Access (IAM)"] }] }, { name: "Serverless & Storage Architecture", sub: [{ name: "Core Skills", leaf: ["Cloud Functions / Lambda", "Object Storage (S3)", "Managed Databases"] }] }] },
+      devops: { root: "DevOps Engineer", branches: [{ name: "Isolation & Pipelines", sub: [{ name: "Core Skills", leaf: ["Docker Containers", "GitHub Actions / Jenkins", "CI/CD Test Automation"] }] }, { name: "Orchestration & Infrastructure", sub: [{ name: "Core Skills", leaf: ["Kubernetes Clustering", "Terraform (IaC)", "Prometheus & Grafana Telemetry"] }] }] },
+      data: { root: "Data Scientist", branches: [{ name: "Data Manipulation & Insights", sub: [{ name: "Core Skills", leaf: ["Advanced SQL (CTEs, Windows)", "Data Processing (Pandas)", "Data Warehousing (BigQuery)"] }] }, { name: "Predictive Analytics", sub: [{ name: "Core Skills", leaf: ["Statistical Analysis", "Data Visualization (Tableau)", "Predictive Modeling Patterns"] }] }] },
+      ui_front: { root: "UI/UX Designer + Frontend", branches: [{ name: "User Experience Layouts", sub: [{ name: "Core Skills", leaf: ["Figma Prototyping", "User Research & Wireframing", "Design Systems Architecture"] }] }, { name: "Interface Implementation", sub: [{ name: "Core Skills", leaf: ["Semantic HTML / Modern CSS", "TailwindCSS Engine", "Component Engineering (Vue/React)"] }] }] },
+      game: { root: "Game Developer", branches: [{ name: "Mathematics & Interactive Scripting", sub: [{ name: "Core Skills", leaf: ["C++ Programming", "C# (Unity Scripting)", "Vector & 3D Math Concepts"] }] }, { name: "Engine Environment Graphics", sub: [{ name: "Core Skills", leaf: ["Unity Engine Core", "Unreal Engine (Blueprints)", "Physics Engines & Asset Pipelines"] }] }] }
+    };
+
+    function compileVerticalTree() {
+      const trackKey = document.getElementById('trackSelector').value;
+      const data = structuralData[trackKey];
+      const container = document.getElementById('treeContainer');
+      container.innerHTML = '';
+      const treeWrapper = document.createElement('div');
+      treeWrapper.className = 'vertical-tree';
+      const rootDiv = document.createElement('div');
+      rootDiv.className = 'tree-root-display';
+      rootDiv.innerText = data.root;
+      treeWrapper.appendChild(rootDiv);
+      data.branches.forEach(branch => {
+        const branchContainer = document.createElement('div');
+        branchContainer.className = 'branch-container';
+        const branchHeader = document.createElement('div');
+        branchHeader.className = 'branch-header';
+        branchHeader.innerText = branch.name;
+        branchContainer.appendChild(branchHeader);
+        branch.sub.forEach(subSystem => {
+          const subWrapper = document.createElement('div');
+          subWrapper.className = 'sub-category-wrapper';
+          const subTitle = document.createElement('div');
+          subTitle.className = 'sub-title';
+          subTitle.innerText = subSystem.name;
+          subWrapper.appendChild(subTitle);
+          const leafGrid = document.createElement('div');
+          leafGrid.className = 'leaf-grid';
+          subSystem.leaf.forEach(skill => {
+            const leafSpan = document.createElement('span');
+            leafSpan.className = 'leaf-node';
+            leafSpan.innerText = skill;
+            leafGrid.appendChild(leafSpan);
+          });
+          subWrapper.appendChild(leafGrid);
+          branchContainer.appendChild(subWrapper);
+        });
+        treeWrapper.appendChild(branchContainer);
+      });
+      container.appendChild(treeWrapper);
+    }
+    compileVerticalTree();
+  </script>
+</body>
+</html>
